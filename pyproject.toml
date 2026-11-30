@@ -6,7 +6,7 @@ build-backend = "hatchling.build"
 allow-direct-references = true
 
 [project]
-name = "msdi"
+name = "MorEST"
 version = "0.1.0"
 description = ""
 readme = "README.md"

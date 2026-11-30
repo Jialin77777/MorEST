@@ -11,4 +11,4 @@
 # from .utils import utils
 
 from importlib.metadata import version
-__version__ = version("msdi")
+__version__ = version("morest")

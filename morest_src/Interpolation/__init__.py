@@ -265,7 +265,7 @@ def run_Interpolation(
     real_adata_smoothed.obs["discrete_label_ct"] = real_adata_smoothed.obs["discrete_label_ct"].astype(str).astype("category")
 
     
-    msdi = real_adata_smoothed
+    morest = real_adata_smoothed
     sp = sp_adata_data
     sp = load_and_preprocess_sp(sp, "spot_index")
 
@@ -278,11 +278,11 @@ def run_Interpolation(
     loc = loc.drop_duplicates(subset=["segmentation_label"], keep="first")
 
     # 2) 确保两边 segmentation_label 类型一致（非常关键！）
-    ms = msdi.obs.copy()
+    ms = morest.obs.copy()
     ms["segmentation_label"] = pd.to_numeric(ms["segmentation_label"], errors="coerce")
     loc["segmentation_label"] = pd.to_numeric(loc["segmentation_label"], errors="coerce")
 
-    # 3) 左连接：把 sp 的 spot/cell index 拼到 msdi.obs 上
+    # 3) 左连接：把 sp 的 spot/cell index 拼到 morest.obs 上
     ms2 = ms.reset_index().merge(
         loc,
         on="segmentation_label",
@@ -300,14 +300,14 @@ def run_Interpolation(
     # 5) 清理临时列
     ms2 = ms2.drop(columns=["spot_index_sp", "cell_index_sp","cell_nums_sp"])
 
-    # 6) 写回 msdi.obs
-    msdi.obs = ms2
+    # 6) 写回 morest.obs
+    morest.obs = ms2
 
     print(f"Coverage succeeded:{hit.sum()} / {len(hit)} ({hit.mean()*100:.2f}%)")
     
     if output_path is not None:
         if not os.path.exists(output_path):
             os.makedirs(output_path, exist_ok=True)
-    msdi.write(os.path.join(output_path, "singlecell.h5ad"))
+    morest.write(os.path.join(output_path, "singlecell.h5ad"))
     print(f"interpolation result saved to: {output_path}")
-    return msdi
+    return morest

@@ -1,12 +1,14 @@
-# MSDI
+# MorEST
 ## Installation
 
 ```bash
-git clone https://github.com/Jialin77777/MSDI.git
+git clone https://github.com/Jialin77777/MorEST.git
 
-conda create -n msdi_env python=3.10
+conda create -n morest_env python=3.10
 
-cd msdi
+conda activate morest_env
+
+cd morest
 
 pip install .
 ```

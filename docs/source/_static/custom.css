@@ -1,0 +1,27 @@
+/* 强制展开所有导航项，防止折叠 */
+.wy-menu-vertical li.toctree-l1.current > ul,
+.wy-menu-vertical li.toctree-l2.current > ul,
+.wy-menu-vertical li.toctree-l3.current > ul,
+.wy-menu-vertical li.toctree-l4.current > ul {
+    display: block !important;
+}
+
+/* 始终显示所有一级导航项的子菜单 */
+.wy-menu-vertical li.toctree-l1 > ul {
+    display: block !important;
+}
+
+/* 始终显示所有二级导航项的子菜单 */
+.wy-menu-vertical li.toctree-l2 > ul {
+    display: block !important;
+}
+
+/* 确保当前页面的父级菜单也展开 */
+.wy-menu-vertical li.current > ul {
+    display: block !important;
+}
+
+/* 确保所有 toctree 项都可见 */
+.wy-menu-vertical ul {
+    display: block !important;
+}
